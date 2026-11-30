@@ -1,0 +1,452 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Для любимых Мен03</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: светлое голубое полотно (Hawkes Blue), белоснежные карточки; East Bay — текст и тёмная колонка, Pear — «ДЗ есть», Brick Red — зачёт/срочно, Polo Blue — выбранное */
+:root{
+  --canvas:#dce2f0; --canvas-2:#fcf7f4;
+  --green:#d6ed17; --cream:#fcf7f4; --daisy:#f7c6cc; --sky:#84b1d0; --deep:#84b1d0; --zambezi:#606060;
+  --green-soft:#d6ed17; --daisy-soft:#f7c6cc; --sky-soft:#dce2f0;
+  --card:#fcf7f4; --card-2:#fcf7f4; --ink:#3a4050; --muted:#606060; --line:#e4e2e6;
+  --on-canvas:#3a4050; --exam-ink:#3a4050; --flag-ink:#3a4050;
+  --f-display:"Manrope",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-col:28px; --r:16px;
+}
+*{box-sizing:border-box}
+body{background:var(--canvas);background-image:radial-gradient(circle at 15% 0%,var(--canvas-2),transparent 55%);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.star{display:inline-block;width:1em;height:1em;flex:none}
+svg.star{fill:currentColor}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--on-canvas)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .star{font-size:30px;color:var(--daisy)}
+.brand h1{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0;letter-spacing:.04em;text-transform:uppercase}
+.brand small{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.today-pill{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+
+.tabs{display:flex;gap:6px;margin:18px 0 20px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:var(--card);color:var(--on-canvas);padding:9px 16px;border-radius:999px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tab .star{font-size:12px;opacity:0}
+.tab[aria-selected="true"]{background:var(--deep);color:#3a4050}
+.tab[aria-selected="true"] .star{opacity:1;color:var(--green)}
+
+.col{background:var(--card);border-radius:var(--r-col) var(--r-col) var(--r) var(--r);padding:22px 20px 20px;min-width:0}
+.col.navy{background:var(--deep);color:#3a4050}
+.col-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.col-head .star{font-size:22px;color:var(--sky)}
+.navy .col-head .star{color:var(--green)}
+h2{font-family:var(--f-display);font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0;text-wrap:balance}
+.grid-2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:800px){.grid-2{grid-template-columns:minmax(0,1fr)}}
+
+.weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.weeknav b{font-weight:700}
+.icon-btn{border:0;background:var(--card-2);width:36px;height:36px;border-radius:50%;font-size:18px;display:grid;place-items:center}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.day{border:0;background:var(--card-2);border-radius:14px;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.day .dn{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.day .dd{font-family:var(--f-display);font-size:17px;font-weight:600}
+.day .dot{width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.day .dot.none{background:transparent}
+.day .dot.exam{background:var(--daisy)}
+.day.is-today{box-shadow:inset 0 0 0 2px var(--sky)}
+.day[aria-pressed="true"]{background:var(--sky);color:#fff}
+.day[aria-pressed="true"] .dn{color:#3a4050}
+.day-title{font-weight:700;font-size:16px;margin:0 0 10px}
+
+.pairs{display:flex;flex-direction:column;gap:10px}
+.pair{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card-2)}
+.pair-btn{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;padding:12px 14px;align-items:center}
+.time{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;line-height:1.2}
+.time span{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.subj{font-weight:700;line-height:1.3}
+.place{color:var(--muted);font-size:13px;margin-top:2px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--sky-soft);color:var(--ink);letter-spacing:.02em;margin-top:5px}
+.chip.exam{background:var(--daisy);color:var(--exam-ink)}
+.hw-flag{font-size:12px;font-weight:700;color:var(--flag-ink);background:var(--green);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hw-flag.no{background:transparent;color:var(--muted);font-weight:600}
+.pair-body{border-top:1px dashed var(--line);padding:12px 14px;background:var(--card)}
+.empty{color:var(--muted);margin:0}
+.rest{background:var(--card-2);border-radius:var(--r);padding:18px;color:var(--muted);display:flex;gap:12px;align-items:center}
+.rest .star{font-size:26px;color:var(--sky)}
+
+.task{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.pair-body .task{padding:0;background:none}
+.task + .task{margin-top:8px}
+.pair-body .task + .task{border-top:1px dashed var(--line);padding-top:10px}
+.task-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px}
+.task-top .s{font-weight:700;color:var(--muted)}
+.due{font-weight:700;font-variant-numeric:tabular-nums}
+.left{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--sky-soft);color:var(--ink)}
+.left.soon{background:var(--green-soft)}
+.left.now{background:var(--daisy-soft)}
+.pts{font-size:12px;font-weight:700;color:var(--muted)}
+.task-title{font-weight:700;margin:0}
+.task ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.task li{position:relative;padding-left:16px;font-size:14px}
+.task li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{font-size:13px;font-weight:600;color:var(--ink);background:var(--green-soft);padding:4px 10px;border-radius:999px;text-decoration:none}
+.note{font-size:12px;color:var(--muted);font-weight:600;display:flex;gap:5px;align-items:center}
+.note .star{color:var(--daisy)}
+.future-list{display:flex;flex-direction:column;gap:8px}
+.more{border:0;background:var(--green);color:#3a3a3a;font-weight:700;border-radius:999px;padding:10px 16px;margin-top:4px}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.fchip{border:0;background:var(--card-2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.fchip[aria-pressed="true"]{background:var(--sky);color:#fff}
+.group-date{font-family:var(--f-display);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px;color:var(--muted)}
+.group-date:first-child{margin-top:0}
+#v-tasks .task{border:1px solid var(--line);background:var(--card-2)}
+
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.subject{background:var(--card);border-radius:var(--r-col) var(--r-col) var(--r) var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.subject h3{margin:0;font-size:16px;line-height:1.3;display:flex;gap:8px}
+.subject h3 .star{color:var(--sky);font-size:16px;margin-top:2px}
+.teacher{white-space:pre-line;font-weight:600}
+.contact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);white-space:pre-line;word-break:break-all}
+.copy{border:0;background:var(--card-2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--ink);word-break:normal}
+.subj-tasks{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.subj-tasks b{color:var(--ink)}
+
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.info-card{cursor:pointer;min-height:145px;border:0;text-align:left;font:inherit;transition:transform .15s,box-shadow .15s}.info-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #29334a18}
+.guide-detail{background:var(--card);border-radius:var(--r-col);padding:clamp(16px,3vw,26px);color:var(--ink)}
+.guide-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.guide-back{border:0;border-radius:999px;background:var(--sky-soft);padding:10px 15px;font-weight:700;color:var(--ink);cursor:pointer}.guide-detail h2{margin:0;font-size:23px}.guide-detail h3{margin:22px 0 8px;font-size:17px}.guide-detail p,.guide-detail li{line-height:1.6}.guide-detail ul,.guide-detail ol{padding-left:22px}.guide-detail a{color:#315f7a;word-break:break-word}.guide-note{background:var(--sky-soft);border-radius:14px;padding:14px;margin:14px 0;line-height:1.55}.guide-warn{background:#f7c6cc;border-radius:14px;padding:14px;margin:14px 0;line-height:1.55}
+.doc-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,1fr);gap:18px;align-items:start}.doc-fields{display:grid;gap:10px}.doc-fields label{font-size:12px;font-weight:700;color:var(--muted);display:grid;gap:5px}.doc-fields input,.doc-fields select,.doc-fields textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:#252a35;font:inherit}.doc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.doc-actions button,.guide-action{border:0;border-radius:999px;background:var(--sky);color:#24303b;padding:10px 15px;font-weight:700;cursor:pointer}.doc-actions .secondary{background:var(--sky-soft)}.paper-wrap{background:#e8eaf0;border-radius:14px;padding:12px;overflow:auto}.paper{width:210mm;min-height:297mm;box-sizing:border-box;background:white;color:#111;padding:22mm 20mm;margin:auto;box-shadow:0 3px 14px #0001;font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;white-space:normal}.paper h2{text-align:center;font-size:16pt;margin:35mm 0 12mm}.paper .center{text-align:center}.paper .paper-bottom{margin-top:42mm;text-align:center}.paper table{width:100%;border-collapse:collapse;font-size:10pt}.paper td,.paper th{border:1px solid #222;padding:7px;vertical-align:top}.paper .blank{min-height:22px;border-bottom:1px solid #555;display:inline-block;min-width:110px}.paper-answer{font-size:11pt}.paper-answer h2{margin:0 0 16px}.paper-answer .blankline{border-bottom:1px solid #444;min-height:28px}.paper-answer .questions{margin-top:20px}.paper-answer .questions td{height:42px}.paper-answer .teacher-comments{height:70px}.bibliography-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.bibliography-list{padding-left:24px}.bibliography-item{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.doc-layout{grid-template-columns:1fr}.paper{width:100%;min-height:0;padding:24px;font-size:12pt}.paper h2{margin:70px 0 24px}.paper .paper-bottom{margin-top:70px}}
+.info-card{background:var(--cream);color:#3a4050;border-radius:var(--r-col) var(--r-col) var(--r) var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.info-card .star{font-size:20px;color:var(--sky)}
+.info-card:nth-child(4n+1){background:#d6ed17;color:#3a4050}
+.info-card:nth-child(4n+1) .star{color:#3a4050}
+.info-card:nth-child(4n+3){background:#f7c6cc;color:#3a4050}
+.info-card:nth-child(4n+3) .star{color:#3a4050}
+.info-card:nth-child(4n){background:#84b1d0;color:#3a4050}
+.info-card:nth-child(4n) .star{color:#3a4050}
+.info-card b{font-size:15px}
+.info-card span{font-size:13px;opacity:.85;line-height:1.45}.info-card a{display:inline-flex;align-self:flex-start;margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+@media (max-width:440px){.pair-btn{grid-template-columns:52px minmax(0,1fr)}.pair-btn .hw-flag{grid-column:2;justify-self:start}.day .dd{font-size:14px}}
+@media (prefers-reduced-motion:no-preference){.tab,.day,.fchip{transition:background .15s,color .15s}}
+.navy .task{background:var(--cream);color:#3a4050}
+.navy .task .task-top .s,.navy .task .pts,.navy .task .note{color:#606060}
+.navy .task .left{color:#3a4050}
+.navy .task .left:not(.soon):not(.now){background:#dce2f0}
+.navy .task .left.soon{background:#d6ed17}
+.navy .task .left.now{background:#f7c6cc}
+.navy .task .links a{color:#3a3a3a;background:#d6ed17}
+.navy .task-title{color:#3a4050}
+.note .star{color:var(--daisy)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 24 24"><path d="M12 0 C12.9 7.6 16.4 11.1 24 12 C16.4 12.9 12.9 16.4 12 24 C11.1 16.4 7.6 12.9 0 12 C7.6 11.1 11.1 7.6 12 0Z"/></symbol></svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><svg class="star"><use href="#st"/></svg><div><h1>Для любимых Мен03</h1><small>Расписание, задания и всё полезное</small></div></div>
+    <div class="today-pill" id="todayPill"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-view="schedule"><svg class="star"><use href="#st"/></svg>Расписание</button>
+    <button class="tab" role="tab" data-view="tasks"><svg class="star"><use href="#st"/></svg>Задания</button>
+    <button class="tab" role="tab" data-view="subjects"><svg class="star"><use href="#st"/></svg>Предметы</button>
+    <button class="tab" role="tab" data-view="info"><svg class="star"><use href="#st"/></svg>Справочник</button>
+  </nav>
+
+  <main>
+    <section id="v-schedule" class="grid-2">
+      <div class="col">
+        <div class="weeknav">
+          <button class="icon-btn" id="prevW" aria-label="Предыдущая неделя">‹</button>
+          <b id="weekLabel"></b>
+          <button class="icon-btn" id="nextW" aria-label="Следующая неделя">›</button>
+        </div>
+        <div class="days" id="days"></div>
+        <h3 class="day-title" id="dayTitle"></h3>
+        <div class="pairs" id="pairs"></div>
+      </div>
+      <div class="col navy">
+        <div class="col-head"><svg class="star"><use href="#st"/></svg><h2>Актуальные задания</h2></div>
+        <div class="future-list" id="future"></div>
+      </div>
+    </section>
+
+    <section id="v-tasks" hidden>
+      <div class="col">
+        <div class="col-head"><svg class="star"><use href="#st"/></svg><h2>Все задания</h2></div>
+        <div class="filters" id="filters"></div>
+        <div id="taskList"></div>
+      </div>
+    </section>
+
+    <section id="v-subjects" hidden><div class="subjects" id="subjects"></div></section>
+
+    <section id="v-info" hidden><div class="info" id="info"></div><div id="guideDetail" hidden></div></section>
+  </main>
+  <p class="foot">Данные обновляет староста группы</p>
+</div>
+
+<script>
+const DATA = {"schedule": [{"date": "2026-12-01", "n": 1, "start": "08:30", "end": "10:00", "subject": "Теория вероятностей и математическая статистика", "building": "8", "room": "302", "type": "Семинар"}, {"date": "2026-12-01", "n": 2, "start": "10:10", "end": "11:40", "subject": "Экономический анализ", "building": "8", "room": "307", "type": "Семинар"}, {"date": "2026-12-04", "n": 1, "start": "08:30", "end": "10:00", "subject": "Организационное поведение", "building": "8", "room": "206", "type": "Семинар"}, {"date": "2026-12-04", "n": 2, "start": "10:10", "end": "11:40", "subject": "Проектный менеджмент", "building": "9", "room": "4.15", "type": "Семинар"}, {"date": "2026-12-05", "n": 1, "start": "08:30", "end": "10:00", "subject": "Деловые и межкультурные коммуникации", "building": "3", "room": "501", "type": "Семинар"}, {"date": "2026-12-05", "n": 2, "start": "10:10", "end": "11:40", "subject": "Элективная физическая культура", "building": "2", "room": "1 зал", "type": "Семинар"}, {"date": "2026-12-05", "n": 3, "start": "11:50", "end": "13:20", "subject": "Английский язык", "building": "3", "room": "17 (1 гр.) / 16 (2 гр.)", "type": "Семинар"}, {"date": "2026-12-05", "n": 4, "start": "14:00", "end": "15:30", "subject": "Эконометрика и моделирование в менеджменте", "building": "3", "room": "431", "type": "Семинар"}, {"date": "2026-12-08", "n": 1, "start": "08:30", "end": "10:00", "subject": "Теория вероятностей и математическая статистика", "building": "8", "room": "302", "type": "Семинар"}, {"date": "2026-12-08", "n": 2, "start": "10:10", "end": "11:40", "subject": "Экономический анализ", "building": "8", "room": "307", "type": "Семинар"}, {"date": "2026-12-11", "n": 1, "start": "08:30", "end": "10:00", "subject": "Организационное поведение", "building": "8", "room": "206", "type": "Семинар"}, {"date": "2026-12-11", "n": 2, "start": "10:10", "end": "11:40", "subject": "Проектный менеджмент", "building": "9", "room": "4.15", "type": "Семинар"}, {"date": "2026-12-12", "n": 1, "start": "08:30", "end": "10:00", "subject": "Деловые и межкультурные коммуникации", "building": "3", "room": "501", "type": "Семинар"}, {"date": "2026-12-12", "n": 2, "start": "10:10", "end": "11:40", "subject": "Элективная физическая культура", "building": "2", "room": "1 зал", "type": "Семинар"}, {"date": "2026-12-12", "n": 3, "start": "11:50", "end": "13:20", "subject": "Английский язык", "building": "3", "room": "17 (1 гр.) / 16 (2 гр.)", "type": "Семинар"}, {"date": "2026-12-12", "n": 4, "start": "14:00", "end": "15:30", "subject": "Эконометрика и моделирование в менеджменте", "building": "3", "room": "431", "type": "Семинар"}, {"date": "2026-12-14", "n": 5, "start": "15:40", "end": "17:10", "subject": "Право", "building": "8", "room": "403", "type": "Пересдача"}, {"date": "2026-12-15", "n": 1, "start": "08:30", "end": "10:00", "subject": "Теория вероятностей и математическая статистика", "building": "8", "room": "302", "type": "Семинар"}, {"date": "2026-12-15", "n": 2, "start": "10:10", "end": "11:40", "subject": "Экономический анализ", "building": "8", "room": "307", "type": "Семинар"}, {"date": "2026-12-15", "n": 3, "start": "11:50", "end": "13:20", "subject": "Теория организации", "building": "3", "room": "335", "type": "Курсовой проект (пересдача)"}, {"date": "2026-12-18", "n": 1, "start": "08:30", "end": "10:00", "subject": "Организационное поведение", "building": "8", "room": "206", "type": "Семинар"}, {"date": "2026-12-18", "n": 2, "start": "10:10", "end": "11:40", "subject": "Проектный менеджмент", "building": "9", "room": "4.15", "type": "Семинар"}, {"date": "2026-12-19", "n": 1, "start": "08:30", "end": "10:00", "subject": "Деловые и межкультурные коммуникации", "building": "3", "room": "501", "type": "Зачёт"}, {"date": "2026-12-19", "n": 2, "start": "10:10", "end": "11:40", "subject": "Элективная физическая культура", "building": "2", "room": "1 зал", "type": "Семинар"}, {"date": "2026-12-19", "n": 3, "start": "11:50", "end": "13:20", "subject": "Английский язык", "building": "3", "room": "17 (1 гр.) / 16 (2 гр.)", "type": "Семинар"}, {"date": "2026-12-19", "n": 4, "start": "14:00", "end": "15:30", "subject": "Эконометрика и моделирование в менеджменте", "building": "3", "room": "431", "type": "Семинар"}, {"date": "2026-12-22", "n": 1, "start": "08:30", "end": "10:00", "subject": "Теория вероятностей и математическая статистика", "building": "8", "room": "302", "type": "Семинар"}, {"date": "2026-12-22", "n": 2, "start": "10:10", "end": "11:40", "subject": "Экономический анализ", "building": "8", "room": "307", "type": "Семинар"}, {"date": "2026-12-25", "n": 1, "start": "08:30", "end": "10:00", "subject": "Организационное поведение", "building": "8", "room": "206", "type": "Семинар"}, {"date": "2026-12-25", "n": 2, "start": "10:10", "end": "11:40", "subject": "Проектный менеджмент", "building": "9", "room": "4.15", "type": "Семинар"}, {"date": "2026-12-26", "n": 1, "start": "08:30", "end": "10:00", "subject": "Экономический анализ", "building": "3", "room": "501", "type": "Семинар"}, {"date": "2026-12-26", "n": 2, "start": "10:10", "end": "11:40", "subject": "Элективная физическая культура", "building": "2", "room": "1 зал", "type": "Семинар"}, {"date": "2026-12-26", "n": 3, "start": "11:50", "end": "13:20", "subject": "Английский язык", "building": "3", "room": "17 (1 гр.) / 16 (2 гр.)", "type": "Зачёт"}, {"date": "2026-12-26", "n": 4, "start": "14:00", "end": "15:30", "subject": "Эконометрика и моделирование в менеджменте", "building": "3", "room": "431", "type": "Семинар"}, {"date": "2026-12-29", "n": 1, "start": "08:30", "end": "10:00", "subject": "Теория вероятностей и математическая статистика", "building": "8", "room": "302", "type": "Диф. зачёт"}, {"date": "2026-12-29", "n": 2, "start": "10:10", "end": "11:40", "subject": "Экономический анализ", "building": "8", "room": "307", "type": "Семинар"}], "tasks": [{"id": 1, "subject": "Экономический анализ", "due": "2026-12-01", "text": "Задание 3 в Moodle", "points": "", "files": "", "links": "https://study.rea.ru/login/index.php", "note": ""}, {"id": 2, "subject": "Теория вероятностей и математическая статистика", "due": "2026-12-01", "text": "ДЗ по семинару 15", "points": "", "files": "", "links": "", "note": "Файлы — добавить позже"}, {"id": 3, "subject": "Деловые и межкультурные коммуникации", "due": "2026-12-05", "text": "Презентация по теме\n- Темы и распределение — в таблице", "points": 10, "files": "", "links": "https://docs.google.com/spreadsheets/d/108DS0rOoVAU1HWA_CZYHpLhx8HNiXNBIbRvpbB3O0fU/edit?usp=drivesdk", "note": ""}, {"id": 4, "subject": "Деловые и межкультурные коммуникации", "due": "2026-12-05", "text": "Презентация для творческого рейтинга\n- Распределение — в таблице", "points": 20, "files": "", "links": "https://docs.google.com/spreadsheets/d/108DS0rOoVAU1HWA_CZYHpLhx8HNiXNBIbRvpbB3O0fU/edit?usp=drivesdk", "note": ""}, {"id": 5, "subject": "Экономический анализ", "due": "2026-12-10", "text": "Написать статью\n- Можно одному или в паре", "points": 20, "files": "", "links": "", "note": "Файлы — добавить позже"}, {"id": 6, "subject": "Организационное поведение", "due": "2026-12-11", "text": "Презентация о выбранной стране\n- Формат: по группам (группы и страны — в таблице)\n- Рассказать о стране\n- Описать менталитет её жителей\n- Как люди этой страны ведут себя на рабочем месте", "points": 4, "files": "", "links": "https://docs.google.com/spreadsheets/d/10_KzrAhM1AWPHiJQa5giDF38AKKg_wwdf8A73LdQEY4/edit?usp=drivesdk", "note": ""}, {"id": 7, "subject": "Проектный менеджмент", "due": "2026-12-11", "text": "Устав проекта — сдача 1 из 3", "points": "", "files": "", "links": "https://docs.google.com/spreadsheets/d/1K6c351EsXwOHEuRq-ydRL0iuYHD3g0FI/edit?usp=drivesdk&ouid=112187079797335116759&rtpof=true&sd=true", "note": "Файлы — добавить позже"}, {"id": 8, "subject": "Организационное поведение", "due": "2026-12-18", "text": "Презентация «Лидерство в группах»\n- Формат: по группам (группы и темы — в таблице)\n- Кратко изложить теорию\n- Привести примеры лидеров в рамках этой теории\n- Вывод: насколько эффективна теория\n- Если эффективна — как её применять", "points": 6, "files": "", "links": "https://docs.google.com/spreadsheets/d/10_KzrAhM1AWPHiJQa5giDF38AKKg_wwdf8A73LdQEY4/edit?usp=drivesdk", "note": ""}, {"id": 9, "subject": "Проектный менеджмент", "due": "2026-12-18", "text": "Устав проекта — сдача 2 из 3", "points": "", "files": "", "links": "https://docs.google.com/spreadsheets/d/1K6c351EsXwOHEuRq-ydRL0iuYHD3g0FI/edit?usp=drivesdk&ouid=112187079797335116759&rtpof=true&sd=true", "note": "Файлы — добавить позже"}, {"id": 10, "subject": "Проектный менеджмент", "due": "2026-12-25", "text": "Устав проекта — сдача 3 из 3", "points": "", "files": "", "links": "https://docs.google.com/spreadsheets/d/1K6c351EsXwOHEuRq-ydRL0iuYHD3g0FI/edit?usp=drivesdk&ouid=112187079797335116759&rtpof=true&sd=true", "note": "Файлы — добавить позже"}], "subjects": [{"name": "Теория вероятностей и математическая статистика", "teacher": "Хасанов Анис Саляхович", "email": "khasanov.as@rea.ru", "other": ""}, {"name": "Экономический анализ", "teacher": "Голубева Галина Фелимксовна", "email": "golubeva.gf@rea.ru", "other": "MAX: 89645271601"}, {"name": "Организационное поведение", "teacher": "Кузуб Екатерина Васильевна", "email": "kuzub.ev@rea.ru", "other": ""}, {"name": "Проектный менеджмент", "teacher": "Алешина Марина Владимировна", "email": "aleshina.mv@rea.ru", "other": ""}, {"name": "Деловые и межкультурные коммуникации", "teacher": "Кощеев Артем Евгеньевич", "email": "koscheev.ae@rea.ru", "other": ""}, {"name": "Элективная физическая культура", "teacher": "Рассомахин Матвей Игоревич", "email": "rassomahin.mi@rea.ru", "other": ""}, {"name": "Английский язык", "teacher": "1 гр.: Джарруж Жорж\n2 гр.: Филимонова Елена Юрьевна", "email": "1 гр.: —\n2 гр.: filimonova-e-yu@yandex.ru", "other": ""}, {"name": "Эконометрика и моделирование в менеджменте", "teacher": "Закревская Екатерина Андреевна", "email": "zakrevskaya.ea@rea.ru", "other": ""}, {"name": "Право", "teacher": "", "email": "", "other": ""}, {"name": "Теория организации", "teacher": "", "email": "", "other": ""}], "info": ["Титульный лист", "Бланк ответа", "Список литературы", "Кабинеты", "Стипендии и оплата", "Перевод и академразница", "Воинский учёт и ВУЦ", "Справки и документы", "Контакты и часы работы", "Болезнь и пропуски", "Карта вуза", "Личный кабинет студента"]};
+const MONTHS=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const MON_S=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const DOW=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+const DOW_S=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const STAR='<svg class="star"><use href="#st"/></svg>';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mondayOf=d=>addDays(d,-((d.getDay()+6)%7));
+const plural=(n,a,b,c)=>{const m10=n%10,m100=n%100;return m10==1&&m100!=11?a:(m10>=2&&m10<=4&&(m100<10||m100>=20)?b:c)};
+const fmtShort=s=>{const d=parse(s);return `${d.getDate()} ${MON_S[d.getMonth()]}`};
+const fmtLong=d=>`${DOW[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const todayIso=iso(TODAY);
+const isExam=t=>t&&t!=="Семинар";
+const short=n=>({"Теория вероятностей и математическая статистика":"ТВиМС","Эконометрика и моделирование в менеджменте":"Эконометрика","Деловые и межкультурные коммуникации":"Деловые коммуникации","Элективная физическая культура":"Физкультура"}[n]||n);
+
+function daysLeft(due){
+  const n=Math.round((parse(due)-TODAY)/864e5);
+  if(n<0) return {t:"прошло",c:""};
+  if(n===0) return {t:"сегодня",c:"now"};
+  if(n===1) return {t:"завтра",c:"now"};
+  return {t:`через ${n} ${plural(n,"день","дня","дней")}`,c:n<=3?"soon":""};
+}
+function linkList(t){
+  const out=[];
+  const add=(v,label)=>String(v||"").split(/\s+/).filter(x=>/^https?:\/\//.test(x)).forEach(u=>{
+    let l=label; if(!l){try{const h=new URL(u).hostname;l=h.includes("rea.ru")?"Открыть Moodle":u.includes("/spreadsheets/")?"Таблица с распределением":u.includes("/presentation/")?"Презентация":u.includes("/document/")?"Документ":h.replace("www.","")}catch(e){l="Ссылка"}}
+    out.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`)});
+  add(t.files,"Файл");add(t.links);
+  return out.length?`<div class="links">${out.join("")}</div>`:"";
+}
+function textHTML(txt){
+  const lines=String(txt||"").split("\n").map(x=>x.trim()).filter(Boolean);
+  const title=lines.shift()||"";const items=lines.map(x=>x.replace(/^[-•]\s*/,""));
+  return `<p class="task-title">${esc(title)}</p>${items.length?`<ul>${items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}`;
+}
+function taskHTML(t,{showSubject=true}={}){
+  const L=daysLeft(t.due);
+  return `<div class="task">
+    <div class="task-top">${showSubject?`<span class="s">${esc(short(t.subject))}</span>`:""}
+      <span class="due">до ${fmtShort(t.due)}</span>${L.t!=="прошло"?`<span class="left ${L.c}">${L.t}</span>`:""}
+      ${t.points!==""?`<span class="pts">${esc(t.points)} ${plural(Number(t.points),"балл","балла","баллов")}</span>`:""}</div>
+    ${textHTML(t.text)}${linkList(t)}
+    ${t.note?`<div class="note">${STAR}<span>${esc(t.note.replace(/ — добавить позже/," — скоро добавим"))}</span></div>`:""}
+  </div>`;
+}
+const upcoming=()=>DATA.tasks.filter(t=>t.due>=todayIso).sort((a,b)=>a.due.localeCompare(b.due));
+
+/* ===== Расписание ===== */
+const firstClass=DATA.schedule.map(p=>p.date).sort().find(d=>d>=todayIso);
+let weekStart=mondayOf(TODAY);
+let selected=todayIso;
+function renderWeek(){
+  const end=addDays(weekStart,6);
+  $("#weekLabel").textContent=`${weekStart.getDate()} ${MON_S[weekStart.getMonth()]} – ${end.getDate()} ${MON_S[end.getMonth()]}`;
+  let h="";
+  for(let i=0;i<7;i++){
+    const d=addDays(weekStart,i),k=iso(d),ps=DATA.schedule.filter(p=>p.date===k);
+    const dot=ps.length?(ps.some(p=>isExam(p.type))?"exam":""):"none";
+    h+=`<button class="day${k===todayIso?" is-today":""}" data-d="${k}" aria-pressed="${k===selected}" aria-label="${fmtLong(d)}">
+      <span class="dn">${DOW_S[d.getDay()]}</span><span class="dd">${d.getDate()}</span><span class="dot ${dot}"></span></button>`;
+  }
+  $("#days").innerHTML=h;
+  renderDay();
+}
+function renderDay(){
+  const d=parse(selected);
+  $("#dayTitle").textContent=(selected===todayIso?"Сегодня · ":"")+fmtLong(d);
+  const ps=DATA.schedule.filter(p=>p.date===selected).sort((a,b)=>a.n-b.n);
+  if(!ps.length){
+    const next=DATA.schedule.map(p=>p.date).sort().find(x=>x>selected);
+    $("#pairs").innerHTML=`<div class="rest">${STAR}<div>Пар нет.${next?` Ближайшие пары: <b>${fmtLong(parse(next)).toLowerCase()}</b>.`:""}</div></div>`;
+    return;
+  }
+  $("#pairs").innerHTML=ps.map((p,i)=>{
+    const due=DATA.tasks.filter(t=>t.subject===p.subject&&t.due===p.date);
+    const later=DATA.tasks.filter(t=>t.subject===p.subject&&t.due>p.date).sort((a,b)=>a.due.localeCompare(b.due));
+    const flag=due.length?`<span class="hw-flag">ДЗ · ${due.length}</span>`:`<span class="hw-flag no">ДЗ нет</span>`;
+    const body=due.length?due.map(t=>taskHTML(t,{showSubject:false})).join("")
+      :`<p class="empty">На этот день ДЗ нет.${later.length?` Ближайшее по предмету: <b>${esc(later[0].text.split("\n")[0])}</b>, сдать до ${fmtShort(later[0].due)}. Смотри «Актуальные задания».`:""}</p>`;
+    return `<div class="pair"><button class="pair-btn" aria-expanded="false" aria-controls="pb${i}">
+      <div class="time">${esc(p.start)}<span>${esc(p.end)}</span></div>
+      <div><div class="subj">${esc(p.subject)}</div><div class="place">${esc(p.building)} корпус, ауд. ${esc(p.room)}</div>
+        <span class="chip ${isExam(p.type)?"exam":""}">${esc(p.type)}</span></div>${flag}</button>
+      <div class="pair-body" id="pb${i}" hidden>${body}</div></div>`;
+  }).join("");
+}
+$("#pairs").addEventListener("click",e=>{
+  const b=e.target.closest(".pair-btn");if(!b)return;
+  const body=b.nextElementSibling,open=body.hidden;body.hidden=!open;b.setAttribute("aria-expanded",open);
+});
+$("#days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;selected=b.dataset.d;renderWeek()});
+$("#prevW").onclick=()=>{weekStart=addDays(weekStart,-7);selected=iso(weekStart);renderWeek()};
+$("#nextW").onclick=()=>{weekStart=addDays(weekStart,7);selected=iso(weekStart);renderWeek()};
+
+function renderFuture(){
+  const u=upcoming();
+  $("#future").innerHTML=u.length?u.slice(0,5).map(t=>taskHTML(t)).join("")+(u.length>5?`<button class="more" data-go="tasks">Все задания (${u.length}) →</button>`:""):`<p class="empty" style="color:#3a4050">Пока заданий нет.</p>`;
+}
+
+/* ===== Задания ===== */
+let filter="Все";
+function renderTasks(){
+  const subs=["Все",...new Set(DATA.tasks.map(t=>t.subject))];
+  $("#filters").innerHTML=subs.map(s=>`<button class="fchip" data-s="${esc(s)}" aria-pressed="${s===filter}">${esc(s==="Все"?s:short(s))}</button>`).join("");
+  const list=upcoming().filter(t=>filter==="Все"||t.subject===filter);
+  const groups={};list.forEach(t=>(groups[t.due]=groups[t.due]||[]).push(t));
+  $("#taskList").innerHTML=Object.keys(groups).length?Object.entries(groups).map(([d,ts])=>
+    `<div class="group-date">${fmtLong(parse(d))}</div>${ts.map(t=>taskHTML(t,{showSubject:filter==="Все"})).join("")}`).join(""):`<p class="empty">Заданий нет.</p>`;
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;filter=b.dataset.s;renderTasks()});
+
+/* ===== Предметы ===== */
+function renderSubjects(){
+  $("#subjects").innerHTML=DATA.subjects.map(s=>{
+    const ts=upcoming().filter(t=>t.subject===s.name);
+    const emails=String(s.email||"").split("\n").filter(x=>x.trim());
+    return `<article class="subject"><h3>${STAR}<span>${esc(s.name)}</span></h3>
+      ${s.teacher?`<div class="teacher">${esc(s.teacher)}</div>`:`<div class="empty">Преподаватель — скоро добавим</div>`}
+      ${emails.map(e=>{const addr=(e.match(/[\w.+-]+@[\w.-]+/)||[""])[0];return `<div class="contact">${esc(e)}${addr?` <button class="copy" data-copy="${esc(addr)}">Копировать</button>`:""}</div>`}).join("")}
+      ${s.other?`<div class="contact">${esc(s.other)}</div>`:""}
+      ${ts.length?`<div class="subj-tasks"><b>${ts.length} ${plural(ts.length,"задание","задания","заданий")}</b> · ближайшее до ${fmtShort(ts[0].due)}</div>`:""}
+    </article>`}).join("");
+}
+$("#subjects").addEventListener("click",async e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Скопировано"}
+  catch(err){const r=document.createRange();r.selectNodeContents(b.parentNode);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Выделено"}
+  setTimeout(()=>b.textContent="Копировать",1600);
+});
+
+/* ===== Справочник: все материалы открываются внутри сайта ===== */
+const GUIDE = [
+ {t:"Титульный лист",d:"Заполнить данные и сформировать титульный лист",kind:"title"},
+ {t:"Бланк ответа",d:"Заполнить зачётную или экзаменационную работу",kind:"answer"},
+ {t:"Список литературы",d:"Собрать библиографические записи и скачать список",kind:"bib"},
+ {t:"Кабинеты",d:"Куда обращаться с учебными и административными вопросами",kind:"rooms"},
+ {t:"Стипендии и оплата",d:"Оплата обучения, социальная поддержка и стипендии",kind:"finance"},
+ {t:"Перевод и академразница",d:"Перевод между группами, направлениями и академический отпуск",kind:"transfer"},
+ {t:"Воинский учёт и ВУЦ",d:"Военно-учётный стол и программы военной подготовки",kind:"military"},
+ {t:"Справки и документы",d:"Медицинские справки, служебные записки и документы",kind:"docs"}
+];
+const GUIDE_CONTENT = {
+ rooms:`<h3>Деканат ВШЭиБ</h3><p><b>Кабинет 156 · корпус 1</b><br>Дирекция Высшей школы.</p>
+ <h3>Единый электронный деканат</h3><p><b>Кабинет 116 · корпус 3</b><br>Получение справок, заказанных в личном кабинете.</p>
+ <h3>Электронный деканат ВШЭиБ</h3><p><b>Кабинет 121 · корпус 3</b><br>Сдача заверенной справки о больничном, вопросы студенческого билета и другие вопросы, связанные непосредственно с Высшей школой.</p>
+ <h3>Социальный отдел</h3><p><b>Кабинет 7.02 · корпус 9</b><br>Ранее отдел находился в кабинете 7.14, корпус 9. По последним данным, он переехал в кабинет 7.02 того же корпуса. Перед визитом уточните кабинет.</p><p>Приём документов: пн–пт, 09:00–12:00 и 14:00–17:00. Обед и технический перерыв: 12:30–13:30.</p>
+ <h3>Касса / оплата обучения</h3><p><b>Кабинет 3.01 · корпус 9</b><br>Понедельник–пятница, 08:30–17:00. Перерыв: 12:30–13:30.</p>
+ <h3>Управление международной деятельностью</h3><p><b>Кабинет 649 · корпус 3</b><br>Международная деятельность и работа с иностранными студентами.</p>`,
+ finance:`<h3>Оплата обучения</h3><p><b>Касса: кабинет 3.01, корпус 9.</b><br>Понедельник–пятница, 08:30–17:00. Перерыв: 12:30–13:30.</p>
+ <h3>Изменить заказчика или плательщика</h3><p><b>Кабинет 121 · корпус 3.</b><br>Обратитесь в электронный деканат по вопросу изменения заказчика или плательщика по договору.</p>
+ <h3>Налоговый вычет</h3><ol><li>Закажите справку об оплате в личном кабинете.</li><li>Получите её в кабинете 116, корпус 3.</li><li>Обратитесь с ней в налоговую. Если требуют выписку из приказа или копию договора, их также заказывают через личный кабинет.</li></ol>
+ <h3>Социальная карта</h3><p>Обратитесь в социальный отдел: кабинет 7.02, корпус 9. Подготовьте:</p><ul><li>согласие на обработку персональных данных;</li><li>копию паспорта: основной разворот и разворот с пропиской;</li><li>копию студенческого билета. Если его ещё нет — справку об обучении: заказать в личном кабинете и получить в ЕЭД, кабинет 116, корпус 3.</li></ul><div class="guide-note">Карту нужно переоформить, даже если вы получали её в школе.</div>
+ <h3>Материальная поддержка остро нуждающимся</h3><p>Документы принимают дважды за учебный год: <b>май–июнь и ноябрь–декабрь</b>.</p><ul><li>личное заявление;</li><li>копия паспорта: 1-я и 2-я страницы, полный разворот с пропиской;</li><li>документ, подтверждающий льготу.</li></ul>
+ <h3>С платного обучения на бесплатное</h3><p>Перевод проходит в каникулы. В личный кабинет приходит объявление о подаче заявления. Деканат передаёт через старост информацию о вакантных местах: их количество зависит от направления и года набора.</p><p>Документы подают после сессии:</p><ul><li>заявление на имя ректора;</li><li>выписка из зачётно-экзаменационной ведомости: оценки и отсутствие академической задолженности;</li><li>документы о льготах: потеря кормильца, сиротство или другие социальные категории.</li></ul><p>Подробности уточняйте в социальном отделе.</p>
+ <h3>Единовременная материальная помощь</h3><p>Подготовьте тот же комплект, что для материальной поддержки: личное заявление, копию паспорта и документ о льготе. Актуальные требования уточняйте в отделе.</p>
+ <h3>Повышенная академическая стипендия</h3><p>Предоставляется за достижения в науке, общественной деятельности и других направлениях. Подача документов два раза за учебный год: <b>май–июнь и ноябрь–декабрь</b>.</p>
+ <h3>Коммерческие общежития</h3><ul><li>для студентов университета — начало приёма заявлений с мая;</li><li>для абитуриентов — с июня.</li></ul>`,
+ transfer:`<h3>Перевод в другую группу</h3><p>Возможен <b>после закрытой сессии, в каникулярный период</b>, при наличии вакантного места в нужной группе.</p><div class="guide-warn">Нельзя перевестись с академической или финансовой задолженностью.</div><p>Для заявления обратитесь в деканат: <b>кабинет 156, корпус 1</b>.</p>
+ <h3>Другое направление или факультет</h3><p>Перевод — по результатам закрытой сессии, в каникулярный период. Финансовой задолженности быть не должно.</p><ol><li>Закажите в личном кабинете справку об обучении и выписку из зачётно-экзаменационной ведомости.</li><li>Получите документы в кабинете 116, корпус 3.</li><li>Обратитесь в деканат принимающего факультета. Для смены направления внутри ВШЭиБ — в свой деканат.</li></ol><p>Необходимо вакантное внебюджетное место: даже платные места ограничены.</p><p>Условие перевода по разнице учебных планов — не менее 15 зачётных единиц (примерно 3–4 дисциплины). Допустимую разницу и условия перевода обязательно уточните в принимающем деканате.</p><div class="guide-warn">При переходе со специалитета на бакалавриат и обратно есть риск потери отсрочки для юношей. До перевода уточните последствия в военно-учётном столе.</div>
+ <h3>Академическая разница</h3><ul><li>возникает при смене направления, программы или факультета, а также после зарубежного обучения;</li><li>рассчитывается принимающим факультетом;</li><li>для закрытия нужно сдать зачёты и экзамены по дисциплинам, которые не изучались или не были перезачтены;</li><li>назначает Единый электронный деканат.</li></ul>
+ <h3>Академический отпуск</h3><p>По вопросам академического отпуска обратитесь в деканат или Комитет внутренней помощи. Порядок оформления и список документов уточните в деканате.</p>`,
+ military:`<h3>Военно-учётный стол</h3><p><b>Кабинет 100 · корпус 3.</b><br>Воинский учёт, получение справки об отсрочке (заказывается через личный кабинет), предоставление справки из военкомата.</p>
+ <h3>Военный учебный центр</h3><p>Подразделение РЭУ им. Г. В. Плеханова для военной подготовки с присвоением звания лейтенанта, сержанта или рядового с зачислением в запас. Отбор конкурсный.</p>
+ <h3>Офицеры запаса</h3><p><b>Обучение: 3 года</b>, начало — сентябрь 2-го курса, 3-й семестр.</p><ul><li>Финансовое обеспечение и экономика боевой и хозяйственной деятельности войск (сил).</li><li>Валютно-кассовое и кредитно-расчётное обеспечение войск (сил).</li></ul>
+ <h3>Сержанты запаса</h3><p>Специальность: стрелковые, командир отделения. <b>Обучение: 2 года</b>, с сентября 2-го курса, 3-й семестр. Конкурсный отбор — в конце 1-го курса.</p>
+ <h3>Солдаты запаса</h3><p>Специальность: беспилотные летательные аппараты, должность — оператор. <b>Обучение: 1,5 года</b>, с февраля 2-го курса, 4-й семестр. Конкурсный отбор — в начале 2-го курса.</p>`,
+ docs:`<h3>Заверение справки о болезни — актуальный порядок</h3><ol><li>В течение <b>3 дней после закрытия справки поликлиникой</b> отправить фото или скан справки на почту <a href="mailto:medicine@rea.ru">medicine@rea.ru</a>.</li><li>Все справки проходят обязательную проверку здравпунктом Университета на предмет подлинности.</li><li>Получить ответ в течение <b>2 рабочих дней</b>, не считая дня отправки письма и субботы–воскресенья.</li><li>Распечатать ответ от medicine@rea.ru.</li><li>Предоставить оригинал справки и распечатку с ответом от здравпункта в единый электронный деканат — <b>корпус 3, кабинет 121</b>.</li></ol><div class="guide-warn"><b>Если в течение 2 дней вы не получили ответ</b> на письмо от здравпункта, необходимо обратиться лично в здравпункт: Стремянный переулок, д. 14с1 (1 этаж общежития РЭУ).<br><br>Пн, ср, пт: 09:00–12:00.<br>Вт, чт: 13:00–15:30.</div>
+ <h3>Служебные записки</h3><p>Деканат проставляет их автоматически, забирать документ не нужно.</p><p>Они подтверждают уважительную причину пропуска при участии в научных и студенческих мероприятиях, а также мероприятиях РЭУ, например лекциях приглашённых спикеров.</p><p><b>Оформляют организаторы мероприятий.</b></p>`,
+};
+function docField(label,key,placeholder="",type="text"){return `<label>${label}<input data-doc="${key}" type="${type}" placeholder="${esc(placeholder)}"></label>`}
+function titleGenerator(){return `<div class="doc-layout"><div><div class="doc-fields" id="titleFields">
+ ${docField("Учебное заведение","institution","Российский экономический университет имени Г. В. Плеханова")}${docField("Высшая школа / факультет","school","Высшая школа экономики и бизнеса")}${docField("Кафедра","department")}
+ <label>Вид работы<select data-doc="work"><option>РЕФЕРАТ</option><option>КУРСОВАЯ РАБОТА</option><option>ЭССЕ</option><option>ДОКЛАД</option><option>КОНТРОЛЬНАЯ РАБОТА</option></select></label>
+ ${docField("Дисциплина","subject")}${docField("Тема работы","topic")}${docField("ФИО студента","student")}${docField("Группа","group")}${docField("Курс","course")}${docField("ФИО преподавателя","teacher")}${docField("Должность / учёная степень","degree")}${docField("Город","city","Москва")}${docField("Год","year",String(new Date().getFullYear()),"number")}</div>
+ <div class="doc-actions"><button onclick="downloadDoc('title')">Скачать Word</button><button class="secondary" onclick="printDoc()">Печать / PDF</button><button class="secondary" onclick="saveDoc('title')">Сохранить на устройстве</button><button class="secondary" onclick="clearDoc('title')">Очистить данные</button></div><p class="guide-note">Данные сохраняются только в этом браузере на вашем устройстве.</p></div><div><h3>Предпросмотр · А4</h3><div class="paper-wrap"><div class="paper" id="titlePaper"></div></div></div></div>`}
+function answerGenerator(){return `<div class="doc-layout"><div><div class="doc-fields" id="answerFields">${docField("Дисциплина","subject")}${docField("Высшая школа","school","Высшая школа экономики и бизнеса")}${docField("Кафедра","department")}${docField("Группа","group")}${docField("Дата","date","", "date")}${docField("ФИО студента","student")}${docField("ФИО преподавателя","teacher")}${docField("Количество вопросов","count","2","number")}</div><div class="doc-actions"><button onclick="downloadDoc('answer')">Скачать Word</button><button class="secondary" onclick="printDoc()">Печать / PDF</button><button class="secondary" onclick="saveDoc('answer')">Сохранить на устройстве</button><button class="secondary" onclick="clearDoc('answer')">Очистить данные</button></div><p class="guide-note">Данные сохраняются только в этом браузере на вашем устройстве.</p></div><div><h3>Предпросмотр · А4</h3><div class="paper-wrap"><div class="paper paper-answer" id="answerPaper"></div></div></div></div>`}
+function renderInfo(){
+ const detail=document.getElementById('guideDetail');detail.hidden=true;
+ document.getElementById('info').hidden=false;
+ document.getElementById('info').innerHTML=GUIDE.map((c,i)=>`<button class="info-card" data-guide="${c.kind}" type="button">${STAR}<b>${esc(c.t)}</b><span>${esc(c.d)}</span></button>`).join('');
+}
+function formatGuideCards(root){
+ const nodes=[...root.children]; let current=null;
+ nodes.forEach(node=>{
+   if(node.classList.contains('guide-head')) return;
+   if(node.tagName==='H3'){
+     current=document.createElement('section'); current.className='guide-topic-card';
+     node.parentNode.insertBefore(current,node); current.appendChild(node);
+   } else if(current) current.appendChild(node);
+ });
+}
+function openGuide(kind){
+ const item=GUIDE.find(x=>x.kind===kind);if(!item)return;
+ const detail=document.getElementById('guideDetail');document.getElementById('info').hidden=true;detail.hidden=false;
+ let body=GUIDE_CONTENT[kind]||'';
+ if(kind==='title')body=titleGenerator(); if(kind==='answer')body=answerGenerator(); if(kind==='bib')body=bibliographyGenerator();
+ detail.innerHTML=`<div class="guide-detail"><div class="guide-head"><button class="guide-back" onclick="renderInfo()">← Все разделы</button><h2>${esc(item.t)}</h2></div>${body}</div>`;
+ if(['rooms','finance','transfer','military','docs'].includes(kind)) formatGuideCards(detail.querySelector('.guide-detail'));
+ if(kind==='title'||kind==='answer'){restoreDoc(kind);updateDocPreview(kind);detail.querySelectorAll('[data-doc]').forEach(el=>el.addEventListener('input',()=>updateDocPreview(kind)));}
+ if(kind==='bib')renderBib();
+}
+function getDoc(kind){const root=document.getElementById(kind==='title'?'titleFields':'answerFields');const data={};root?.querySelectorAll('[data-doc]').forEach(el=>data[el.dataset.doc]=el.value);return data}
+function updateDocPreview(kind){const d=getDoc(kind);if(kind==='title'){
+ const paper=document.getElementById('titlePaper');if(!paper)return;
+ paper.innerHTML=`<div class="center"><b>${esc(d.institution||'Российский экономический университет имени Г. В. Плеханова')}</b><br><br>${esc(d.school||'Высшая школа экономики и бизнеса')}<br>${esc(d.department||'')}</div><h2>${esc(d.work||'РЕФЕРАТ')}</h2><div class="center">на тему:<br><br><b>${esc(d.topic||'Название темы')}</b></div><div style="margin:35mm 0 0 55%">Выполнил(а):<br>${esc(d.student||'ФИО студента')}<br>${esc(d.group?'Группа '+d.group:'')}<br><br>Проверил(а):<br>${esc(d.teacher||'ФИО преподавателя')}<br>${esc(d.degree||'')}</div><div class="paper-bottom">${esc(d.city||'Москва')} ${esc(d.year||new Date().getFullYear())}</div>`;
+ } else {const paper=document.getElementById('answerPaper');if(!paper)return;let n=Math.max(1,Math.min(12,Number(d.count)||2));paper.innerHTML=`<h2>ЗАЧЕТНАЯ / ЭКЗАМЕНАЦИОННАЯ РАБОТА</h2><table><tr><td><b>Дисциплина</b><br>${esc(d.subject||'')}</td><td><b>Кафедра</b><br>${esc(d.department||'')}</td></tr><tr><td><b>Высшая школа</b><br>${esc(d.school||'Высшая школа экономики и бизнеса')}</td><td><b>Группа</b><br>${esc(d.group||'')}</td></tr></table><p>ФИО студента: ${esc(d.student||'')}</p><table><tr><td>Дата: ${esc(d.date||'')}</td><td>Подпись студента:</td></tr></table><p>Ф.И.О. преподавателя: ${esc(d.teacher||'')}</p><p><b>Комментарии преподавателя</b></p><div style="height:45px;border:1px solid #222"></div><p><b>Баллы за экзаменационные вопросы</b></p><table><tr>${Array.from({length:n},(_,i)=>`<th>Вопрос №${i+1}</th>`).join('')}<th>Сумма баллов за экзамен</th><th>Общая сумма баллов</th><th>Оценка</th></tr><tr>${Array.from({length:n+3},()=>'<td style="height:45px"></td>').join('')}</tr></table><p style="margin-top:35px">Подпись преподавателя: ____________________</p>`;}}
+function saveDoc(kind){localStorage.setItem('groupSite_'+kind,JSON.stringify(getDoc(kind)));alert('Данные сохранены на этом устройстве.');}
+function restoreDoc(kind){try{const d=JSON.parse(localStorage.getItem('groupSite_'+kind)||'{}');const root=document.getElementById(kind==='title'?'titleFields':'answerFields');root?.querySelectorAll('[data-doc]').forEach(el=>{if(d[el.dataset.doc]!==undefined)el.value=d[el.dataset.doc]})}catch(e){}}
+function clearDoc(kind){const root=document.getElementById(kind==='title'?'titleFields':'answerFields');root?.querySelectorAll('[data-doc]').forEach(el=>el.value='');localStorage.removeItem('groupSite_'+kind);updateDocPreview(kind)}
+function printDoc(){const paper=document.querySelector('#titlePaper,#answerPaper');if(!paper)return;const w=window.open('','_blank');w.document.write(`<html><head><title>Документ</title><style>@page{size:A4;margin:0}body{margin:0}.paper{width:210mm;min-height:297mm;padding:22mm 20mm;box-sizing:border-box;font:14pt/1.45 'Times New Roman';color:#111}.paper h2{text-align:center}</style></head><body><div class="paper">${paper.innerHTML}</div><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function downloadDoc(kind){const paper=document.getElementById(kind==='title'?'titlePaper':'answerPaper');if(!paper)return;const html=`<html><head><meta charset="utf-8"><style>body{font-family:'Times New Roman';font-size:14pt;line-height:1.45}table{border-collapse:collapse;width:100%}td,th{border:1px solid #222;padding:7px}
+/* Each logical guide topic is displayed as its own beige card */
+.guide-detail{background:transparent!important}
+.guide-detail > .guide-topic-card{display:block;background:#fcf7f4!important;border:1px solid #eadfd9;border-radius:18px;padding:20px 22px;margin:0 0 16px;box-shadow:0 3px 12px rgba(48,55,65,.07)}
+.guide-detail > .guide-topic-card h3{margin:0 0 13px!important;padding:0 0 10px;border-bottom:1px solid #e8dcd5;color:#354454;font-size:17px}
+.guide-topic-card p:last-child,.guide-topic-card ul:last-child,.guide-topic-card ol:last-child{margin-bottom:0}
+.guide-topic-card li{padding:3px 0}
+.guide-topic-card .guide-note,.guide-topic-card .guide-warn{margin:12px 0 0}
+@media(max-width:600px){.guide-detail > .guide-topic-card{padding:16px;margin-bottom:12px;border-radius:15px}}
+</style></head><body>${paper.innerHTML}</body></html>`;const blob=new Blob(['\ufeff',html],{type:'application/msword'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(kind==='title'?'Титульный_лист':'Бланк_ответа')+'.doc';a.click();URL.revokeObjectURL(a.href)}
+let bibliography=[];
+function bibliographyGenerator(){return `<h3>Новый источник</h3><div class="bibliography-form"><label>Тип источника<select id="bibType"><option>Книга</option><option>Статья</option><option>Электронный ресурс</option></select></label><label>Авторы (каждый с новой строки)<textarea id="bibAuthors" rows="3" placeholder="Иванов И. И."></textarea></label><label>Название *<input id="bibTitle"></label><label>Город издания *<input id="bibCity"></label><label>Издательство *<input id="bibPublisher"></label><label>Год публикации *<input id="bibYear" type="number"></label><label>Количество страниц *<input id="bibPages" type="number"></label><label>Дополнительные сведения<input id="bibExtra"></label></div><div class="doc-actions"><button onclick="addBib()">Добавить в список</button><button class="secondary" onclick="clearBibFields()">Очистить поля</button></div><h3>Мой список <span id="bibCount">0</span></h3><ol class="bibliography-list" id="bibList"><li>Здесь появятся добавленные источники.</li></ol><div class="doc-actions"><button onclick="downloadBib()">Скачать Word</button><button class="secondary" onclick="copyBib()">Скопировать список</button><button class="secondary" onclick="downloadBibTxt()">Скачать TXT</button><button class="secondary" onclick="saveBib()">Сохранить на устройстве</button><button class="secondary" onclick="restoreBib()">Восстановить сохранённый</button><button class="secondary" onclick="bibliography=[];renderBib()">Очистить список</button></div><p class="guide-note">Конструктор формирует запись по введённым сведениям. Проверьте требования преподавателя и кафедры перед сдачей.</p>`}
+function addBib(){const v=id=>document.getElementById(id).value.trim();if(!v('bibTitle')||!v('bibCity')||!v('bibPublisher')||!v('bibYear')||!v('bibPages')){alert('Заполните обязательные поля со звёздочкой.');return}const authors=v('bibAuthors').split(/\n+/).filter(Boolean).join(', ');bibliography.push(`${authors?authors+'. ':''}${v('bibTitle')} : ${v('bibType').toLowerCase()} / ${v('bibExtra')?v('bibExtra')+'. ':''}${v('bibCity')} : ${v('bibPublisher')}, ${v('bibYear')}. — ${v('bibPages')} с.`);renderBib();clearBibFields()}
+function renderBib(){const list=document.getElementById('bibList');if(!list)return;document.getElementById('bibCount').textContent=bibliography.length;list.innerHTML=bibliography.length?bibliography.map(x=>`<li class="bibliography-item">${esc(x)}</li>`).join(''):'<li>Здесь появятся добавленные источники.</li>'}
+function clearBibFields(){['bibAuthors','bibTitle','bibCity','bibPublisher','bibYear','bibPages','bibExtra'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''})}
+function saveBib(){localStorage.setItem('groupSite_bib',JSON.stringify(bibliography));alert('Список сохранён на устройстве.')}
+function restoreBib(){try{bibliography=JSON.parse(localStorage.getItem('groupSite_bib')||'[]');renderBib()}catch(e){bibliography=[]}}
+function copyBib(){navigator.clipboard?.writeText(bibliography.join('\n')).then(()=>alert('Список скопирован.'))}
+function downloadBib(){downloadTextFile(bibliography.join('\n'),'Список_литературы.doc','application/msword')}
+function downloadBibTxt(){downloadTextFile(bibliography.join('\n'),'Список_литературы.txt','text/plain;charset=utf-8')}
+function downloadTextFile(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('info').addEventListener('click',e=>{const b=e.target.closest('[data-guide]');if(b)openGuide(b.dataset.guide)});
+/* ===== Вкладки ===== */
+const VIEWS=["schedule","tasks","subjects","info"];
+function show(v){
+  if(!VIEWS.includes(v))v="schedule";
+  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.view===v));
+}
+$("#tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;location.hash=t.dataset.view;show(t.dataset.view)});
+$("#future").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;location.hash="tasks";show("tasks");scrollTo(0,0)});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+$("#todayPill").textContent=fmtLong(TODAY);
+renderWeek();renderFuture();renderTasks();renderSubjects();renderInfo();
+show(location.hash.slice(1));
+</script>
+
+</body></html>
