@@ -444,9 +444,83 @@ $("#tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)r
 $("#future").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;location.hash="tasks";show("tasks");scrollTo(0,0)});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
+// ===== Подключение Supabase: публичное чтение, запись только через защищённый backend =====
+const SUPABASE_URL = "https://baecapzxulehvygkpcaa.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_p9QkxbF-myMA076-as56kw_g0CLJ5bh";
+async function supabaseSelect(table, query) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, {
+    method: "GET",
+    headers: {
+      "apikey": SUPABASE_PUBLISHABLE_KEY,
+      "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+      "Accept": "application/json"
+    }
+  });
+  if (!response.ok) {
+    const details = await response.text();
+    throw new Error(`Supabase ${table}: ${response.status} ${details}`);
+  }
+  return response.json();
+}
+function normalizeTime(value) { return String(value || "").slice(0, 5); }
+async function loadSupabaseData() {
+  try {
+    const [scheduleRows, homeworkRows, subjectRows, announcementRows] = await Promise.all([
+      supabaseSelect("schedule", "select=class_date,day,pair_number,start_time,end_time,subject,building,room,class_type,note&order=class_date.asc,pair_number.asc"),
+      supabaseSelect("homework", "select=id,subject,due_date,task,points,file_links,links,note&order=due_date.asc,id.asc"),
+      supabaseSelect("subjects", "select=subject_name,teacher,email,other_contact,materials_links,notes_links,platform&order=subject_name.asc"),
+      supabaseSelect("announcements", "select=id,announcement_date,title,body,important,link,created_at&order=announcement_date.desc,created_at.desc")
+    ]);
+
+    DATA.schedule = scheduleRows.map(row => ({
+      date: row.class_date,
+      n: Number(row.pair_number || 0),
+      start: normalizeTime(row.start_time),
+      end: normalizeTime(row.end_time),
+      subject: row.subject || "",
+      building: row.building || "",
+      room: row.room || "",
+      type: row.class_type || "Семинар",
+      note: row.note || ""
+    }));
+    DATA.tasks = homeworkRows.map(row => ({
+      id: row.id,
+      subject: row.subject || "",
+      due: row.due_date,
+      text: row.task || "",
+      points: row.points == null ? "" : String(row.points),
+      files: row.file_links || "",
+      links: row.links || "",
+      note: row.note || ""
+    }));
+    DATA.subjects = subjectRows.map(row => ({
+      name: row.subject_name || "",
+      teacher: row.teacher || "",
+      email: row.email || "",
+      other: row.other_contact || ""
+    }));
+    DATA.announcements = announcementRows;
+
+    // После успешной загрузки перерисовываем блоки уже данными из базы.
+    renderWeek();
+    renderFuture();
+    renderTasks();
+    renderSubjects();
+    console.info("Данные Мен03 загружены из Supabase", {
+      schedule: DATA.schedule.length,
+      homework: DATA.tasks.length,
+      subjects: DATA.subjects.length,
+      announcements: DATA.announcements.length
+    });
+  } catch (error) {
+    console.error("Не удалось загрузить данные из Supabase. Показаны резервные данные HTML.", error);
+  }
+}
+
 $("#todayPill").textContent=fmtLong(TODAY);
 renderWeek();renderFuture();renderTasks();renderSubjects();renderInfo();
 show(location.hash.slice(1));
+loadSupabaseData();
 </script>
 
 </body></html>
